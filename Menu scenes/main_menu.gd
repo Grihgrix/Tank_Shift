@@ -25,7 +25,7 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	mode_selected_label.text = "Current difficulty selected: [b][color=green]" + difficulty_selected
+	mode_selected_label.text = "[font_size=25]Current difficulty selected: [b][color=green]" + difficulty_selected
 
 
 func _on_launch_button_pressed():

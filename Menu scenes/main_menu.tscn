@@ -57,18 +57,22 @@ layout_mode = 2
 
 [node name="Easy_Button" type="Button" parent="VBoxContainer/Difficulty_Container" unique_id=1821256321]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Easy"
 
 [node name="Medium_Button" type="Button" parent="VBoxContainer/Difficulty_Container" unique_id=542321099]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Medium"
 
 [node name="Hard_Button" type="Button" parent="VBoxContainer/Difficulty_Container" unique_id=1017466321]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Hard"
 
 [node name="Launch_Button" type="Button" parent="VBoxContainer" unique_id=498933435]
 layout_mode = 2
+theme_override_font_sizes/font_size = 25
 text = "Launch game"
 
 [node name="Credits_Label" type="Label" parent="." unique_id=1108408276]
@@ -84,6 +88,7 @@ offset_right = -36.0
 offset_bottom = -35.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_font_sizes/font_size = 25
 text = "Artist : Adrien Lucas
 Developer : Paul Grimaldi"
 metadata/_edit_use_anchors_ = true
