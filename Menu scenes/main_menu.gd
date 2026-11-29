@@ -11,6 +11,8 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	# Show the mouse (hidden during game)
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	# Displays game title
 	title_rich_text_label.text = "[center][b][font_size=40]" + Global.game_title
 	
