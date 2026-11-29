@@ -43,6 +43,7 @@ func _physics_process(delta):
 		shoot_rc()
 
 func shoot_rc():
-	var projectile_rc:Node = PROJECTILE_RC.instantiate() # Intantiate new projectile
-	projectiles_node.add_child(projectile_rc)
-	projectile_rc.global_transform = global_transform
+	if not Global.game_is_over:
+		var projectile_rc:Node = PROJECTILE_RC.instantiate() # Intantiate new projectile
+		projectiles_node.add_child(projectile_rc)
+		projectile_rc.global_transform = global_transform

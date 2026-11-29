@@ -23,6 +23,9 @@ size = Vector3(2.1823273, 1.7274437, 2.8248138)
 [sub_resource type="SphereShape3D" id="SphereShape3D_wltj5"]
 radius = 15.0
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_bewgv"]
+radius = 16.831358
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_nr5eq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_php0s"]
@@ -122,6 +125,12 @@ metadata/_custom_type_script = "uid://b3nr0oxlomtmq"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy_Detection" unique_id=276988103]
 shape = SubResource("SphereShape3D_wltj5")
 
+[node name="Ennemy_detection_lost" type="Area3D" parent="." unique_id=65494907]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ennemy_detection_lost" unique_id=706115861]
+shape = SubResource("SphereShape3D_bewgv")
+
 [node name="Label3D" type="Label3D" parent="." unique_id=1630385336]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 4.876709, 0)
 visible = false
@@ -193,4 +202,4 @@ bullet_empty_material = ExtResource("16_0cpcb")
 
 [connection signal="transited" from="StateMachinePlayer" to="." method="_on_state_machine_player_transited"]
 [connection signal="body_entered" from="Enemy_Detection" to="." method="_on_enemy_detection_body_entered"]
-[connection signal="body_exited" from="Enemy_Detection" to="." method="_on_enemy_detection_body_exited"]
+[connection signal="body_exited" from="Ennemy_detection_lost" to="." method="_on_ennemy_detection_lost_body_exited"]

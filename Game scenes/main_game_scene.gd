@@ -43,8 +43,6 @@ func _ready():
 func _process(delta):
 	for character in character_list:
 		assign_character_to_tile(character)
-	#if Global.shift_requested_on_mouse or Global.self_shift_requested:
-	#	assign_character_to_tile(character)
 
 	if Global.navigation_mesh_bake_requested:
 		_refresh_navigation_region()

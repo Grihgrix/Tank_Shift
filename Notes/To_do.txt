@@ -10,7 +10,8 @@ Tuto followed for ray cast projectiles : https://www.youtube.com/watch?v=vGpFwaL
 
 
 Bugs: 
-- NPCs keep firing after player is dead (might be ok)
+- shots sometimes seem to go through NPC (hard to reproduce) 
+- mouse invisible when going back to menu after game over
 
 
 End concept :

@@ -191,19 +191,7 @@ func _physics_process(delta):
 		
 		# Restart timer
 		character_orientation_check_timer.start(1)
-
-
-	###########################
-	# Command a distant Shift #
-	###########################
-	# Distant shift is cut
-	#if is_player and is_alive and Input.is_action_just_released("Distant_Shift") and shift_timer.is_stopped():
-	#	# Start the cooldown
-	#	shift_timer.start(Global.shift_cooldown)
-	#	# Trigger reparenting (in the main script) and shift (in the tile script)
-	#	Global.shift_requested_on_mouse = true
-	#	# Actual shift is happening in the tiles code
-
+	
 	#######################################
 	# NPC behaviours related timer checks #
 	#######################################
@@ -213,7 +201,7 @@ func _physics_process(delta):
 		# Choose new direction
 		npc_dodge_angular_direction_modifier = [-1,1].pick_random()
 		# Relaunch the timer at a new random time
-		npc_dodge_angular_direction_timer.start(round(randf_range(1,30))) # anything between 1 secong and 30 sec
+		npc_dodge_angular_direction_timer.start(round(randf_range(2,30))) # anything between 1 secong and 30 sec
 
 	# NPC doge forward or backward
 	if npc_dodge_direction_timer.is_stopped():
@@ -327,14 +315,18 @@ func _physics_process(delta):
 			velocity.x = 0
 			velocity.z = 0
 		else:
-			# If noty shooting NPC turns around target
+			# If not shooting NPC turns around target
 			velocity.x = Global.SPEED * cos(rotation.y + tile_rotation_modifier * PI/2) * not_in_shift * npc_dodge_direction_modifier
 			velocity.z = Global.SPEED * sin(rotation.y -  PI/2) * not_in_shift * npc_dodge_direction_modifier
+			if character_id == 2:
+				print(str(character_id) + " " + str(velocity) + " = cos(" + str(rotation.y) + " + " + str(tile_rotation_modifier) + ") * " + str(not_in_shift) + " * " + str(npc_dodge_direction_modifier))
 	else:
 		# if current state is not exploration
 		velocity.x = 0
 		velocity.z = 0
-
+	
+	if character_id == 2:
+		print(current_state)
 
 	#########################################
 	# Controlled player movements movements #
@@ -404,35 +396,30 @@ func _on_enemy_detection_body_entered(body):
 
 			# Check if the enemy is on the other side
 			if body.is_up_or_down != is_up_or_down:
-				enemies_shift_req_detected += 1
+				enemies_shift_req_detected = 1
 			state_machine_player.set_param("Ennemies Shift Required", enemies_shift_req_detected)
 
 			# Start checking the on shift signal for this character
 			body.on_shift.connect(_nearby_ennemy_shifted)
-		else:
-			allies_detected +=1
-			state_machine_player.set_param("Allies Detected", enemies_detected)
 
 
-func _on_enemy_detection_body_exited(body):
+func _on_ennemy_detection_lost_body_exited(body):
 	if not is_player and body is CharacterBody3D:
 		if body.character_id == 1:
 			# Trigger the marker showing that the ennemy can no longer be seen
 			aim_enemy_available = false
 
 			# Trigger the state change
-			enemies_detected -=1
+			enemies_detected = 0
 			state_machine_player.set_param("Ennemies Detected", enemies_detected)
 			# Check if the enemy is on the other side
 			if body.is_up_or_down != is_up_or_down:
-				enemies_shift_req_detected -= 1
+				enemies_shift_req_detected = 0
 				state_machine_player.set_param("Ennemies Shift Required", enemies_shift_req_detected)
 
 			# Start checking the on shift signal for this character
 			body.on_shift.disconnect(_nearby_ennemy_shifted)
-		else:
-			allies_detected -=1
-			state_machine_player.set_param("Allies Detected", enemies_detected)
+
 
 # Runs when on_shift signal is emitted
 func _nearby_ennemy_shifted(shifter_id, shifter_is_up_or_down):
@@ -446,14 +433,14 @@ func _nearby_ennemy_shifted(shifter_id, shifter_is_up_or_down):
 			aim_enemy_available = true
 
 			# Trigger the change of state
-			enemies_shift_req_detected -= 1
+			enemies_shift_req_detected = 0
 		else :
 			# If we are now shifted away
 			# Trigger the marker showing that the ennemy can no longer be seen
 			aim_enemy_available = false
 
 			# Trigger the change of state
-			enemies_shift_req_detected += 1
+			enemies_shift_req_detected = 1
 		state_machine_player.set_param("Ennemies Shift Required", enemies_shift_req_detected)
 
 func death():
