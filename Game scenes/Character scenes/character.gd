@@ -112,23 +112,18 @@ func _physics_process(delta):
 	current_state = state_machine_player.get_current()
 	#label_3d.text = str(character_id) + " state = " + current_state
 	label_3d.text = str(hp)
-
-	#if character_id == 2:
-		#print("Character : " + str(character_id) + " Current State :  " + str(current_state))
-		#print("enemies_detected = " + str(enemies_detected) + " shift_req_detected = " + str(enemies_shift_req_detected))
-
+	
 	########################################
 	# Find the tile id the character is on #
 	########################################
 	var Current_Tile_X:int = round(global_position.x / (Global.terrain_tile_size + Global.space_between_tiles))
 	var Current_Tile_Y:int = -(round(global_position.z / (Global.terrain_tile_size + Global.space_between_tiles)))
 	current_tile_id = (Current_Tile_X * 10000) + Current_Tile_Y
-	#print(current_tile_id)
-
+	
 	##############
 	# Self-shift #
 	##############
-
+	
 	# Upside-down shift command capture
 	if is_player and is_alive and Input.is_action_just_pressed("ui_accept") and shift_timer.is_stopped():
 		# Start the cooldown
@@ -171,7 +166,6 @@ func _physics_process(delta):
 	###############################################
 
 	if is_alive and not_in_shift and character_orientation_check_timer.is_stopped():
-		#print("character : " + str(character_id) + " current rotation : " + str(global_rotation))
 		if round(global_rotation.x * 10) != 0 :
 			# If x rotation is no longer close to 0 we put it back to 0
 			global_rotation.x = 0
@@ -250,11 +244,7 @@ func _physics_process(delta):
 	#####################################################
 
 	if not is_player and is_alive and (current_state == "Exploration" or current_state == "Ennemy below"):
-		# Trigger the new destination assignment (for now when pressing CTRL, but to be replaced by timer controlled or when path finished)
-		#if Input.is_action_just_released("Debug Path"):
-		#	#_debug_npc_path_assignment()
-		#	pass
-
+		# Trigger the new destination assignment
 		# Add here a timer mechanism that will change destination to a new random location
 		if npc_navigation_timer.is_stopped() or navigation_agent_3d.is_navigation_finished():
 			npc_navigation_timer.stop()
@@ -318,16 +308,11 @@ func _physics_process(delta):
 			# If not shooting NPC turns around target
 			velocity.x = Global.SPEED * cos(rotation.y + tile_rotation_modifier * PI/2) * not_in_shift * npc_dodge_direction_modifier
 			velocity.z = Global.SPEED * sin(rotation.y -  PI/2) * not_in_shift * npc_dodge_direction_modifier
-			if character_id == 2:
-				print(str(character_id) + " " + str(velocity) + " = cos(" + str(rotation.y) + " + " + str(tile_rotation_modifier) + ") * " + str(not_in_shift) + " * " + str(npc_dodge_direction_modifier))
 	else:
 		# if current state is not exploration
 		velocity.x = 0
 		velocity.z = 0
 	
-	if character_id == 2:
-		print(current_state)
-
 	#########################################
 	# Controlled player movements movements #
 	#########################################
@@ -361,18 +346,11 @@ func _physics_process(delta):
 
 
 
-
-func _debug_npc_path_assignment():
-	print("Debug Path")
-	# This is when prtessing CTRL
-	_calculate_new_NPC_destination()
-
 func _calculate_new_NPC_destination():
 	var random_position:Vector3 = Vector3.ZERO
 	random_position.x = randf_range(1.0, Global.board_total_length.x - 1.0)
 	random_position.z = randf_range(1.0, - (Global.board_total_length.y - 1.0))
 	random_position.y = 0
-	#print(str(character_id) + str(random_position))
 	navigation_agent_3d.set_target_position(random_position)
 
 
@@ -423,10 +401,7 @@ func _on_ennemy_detection_lost_body_exited(body):
 
 # Runs when on_shift signal is emitted
 func _nearby_ennemy_shifted(shifter_id, shifter_is_up_or_down):
-	print("Shifter detected : " + str(shifter_id))
 	if shifter_id == 1:
-		#print("Ennemy shifter nearby : " + str(shifter_id) + " " + str(shifter_is_up_or_down))
-
 		if shifter_is_up_or_down == is_up_or_down:
 			# If we are on the same side now :
 			# Trigger the marker showing that the ennemy can be seen
