@@ -1,7 +1,7 @@
 extends Node
 
 
-var game_title = "Super Hard Intense Freaking Tank (working title :p)"
+var game_title = "Tank Shift"#"Super Hard Intense Freaking Tank (working title :p)"
 
 # Gameplay
 var projectile_speed:int = 20
