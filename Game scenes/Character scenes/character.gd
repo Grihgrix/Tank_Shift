@@ -127,17 +127,11 @@ func _physics_process(delta):
 		not_in_shift = true
 		collision_shape_3d.disabled = false
 	
-	if is_player:
-		print("collision_shape_3d.disabled = " + str(character_id) + " - " + str(collision_shape_3d.disabled))
-		#print("collision_layer = " + str(collision_layer) + " mask = " + str(collision_mask))
 	
 	# Get the current state of the state machine for this character
 	current_state = state_machine_player.get_current()
 	#label_3d.text = str(character_id) + " state = " + current_state
 	label_3d.text = str(hp)
-	
-	if is_player:
-		print(not_in_shift)
 	
 	########################################
 	# Find the tile id the character is on #
@@ -378,8 +372,8 @@ func _physics_process(delta):
 
 func _calculate_new_NPC_destination():
 	var random_position:Vector3 = Vector3.ZERO
-	random_position.x = randf_range(1.0, Global.board_total_length.x - 1.0)
-	random_position.z = randf_range(1.0, - (Global.board_total_length.y - 1.0))
+	random_position.x = randf_range((Global.terrain_tile_size * 1), Global.board_total_length.x - (Global.terrain_tile_size * 1))
+	random_position.z = randf_range((Global.terrain_tile_size * 1), - (Global.board_total_length.y - (Global.terrain_tile_size * 1)))
 	random_position.y = 0
 	navigation_agent_3d.set_target_position(random_position)
 
