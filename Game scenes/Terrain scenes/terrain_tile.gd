@@ -9,6 +9,8 @@ var tile_shift_triggered:bool = false
 
 var tile_rotated:bool = false
 
+var tile_in_shift:bool = false
+
 # Preload landscapes
 const FOREST_LANDSCAPE = preload("uid://bfmrqnuo81m6j")
 const PLAIN_LANDSCAPE = preload("uid://dnfv7825pdb6m")
@@ -151,14 +153,13 @@ func tile_shift_target():
 	tile_shift_triggered = true
 	
 	 # Immobilize the character currently on the tile
-	for child in get_children():
-		if child is CharacterBody3D:
-			child.not_in_shift = 0 # This disables movement forward and backward
-
+	tile_in_shift = true # Triggers characters to change their not_in_shift variable and prevent them from moving
+	
 
 func tile_shift(delta):
 	# Operate tile shift
 	if abs(rotation.z - rotation_z_target) > 0.3 and tile_shift_triggered:
+		tile_in_shift = true
 		# Make the shift happen at the set speed
 		position.y = 0 # ensures we remain on the tile side we are supposed to be on
 		rotation.z = move_toward(rotation.z, rotation_z_target, Global.SHIFT_SPEED * delta)
@@ -175,9 +176,7 @@ func tile_shift(delta):
 		
 		# Reenable character to move
 		await get_tree().create_timer(0.1).timeout
-		for child in get_children():
-			if child is CharacterBody3D:
-				child.not_in_shift = 1 # This enables movement forward and backward
+		tile_in_shift = false # This is used by character to change its not_in_shift value and enables movement forward and backward
 		
 
 
