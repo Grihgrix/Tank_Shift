@@ -6,6 +6,7 @@ extends RayCast3D
 
 @onready var particles : GPUParticles3D = $GPUParticles3D
 @export var explosion_scene: PackedScene
+var shooter_is_player:bool
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -34,7 +35,7 @@ func _physics_process(delta):
 
 		# Detecti if we hit a character
 		collider = get_collider()
-		if collider is CharacterBody3D and collider.is_alive:
+		if collider is CharacterBody3D and collider.is_alive and shooter_is_player != collider.is_player:
 			# Damage the collider
 			collider.hp -= 1 #Global.projectile_damage
 			collider.on_hp_changed.emit(collider.hp) # Emit the signal to update the UI

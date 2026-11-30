@@ -47,3 +47,5 @@ func shoot_rc():
 		var projectile_rc:Node = PROJECTILE_RC.instantiate() # Intantiate new projectile
 		projectiles_node.add_child(projectile_rc)
 		projectile_rc.global_transform = global_transform
+		# The shooter_is_player is used to avoid friendly fire
+		projectile_rc.shooter_is_player = character.is_player
