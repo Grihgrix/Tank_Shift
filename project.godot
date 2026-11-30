@@ -45,6 +45,10 @@ Obstacle_Group=""
 UP_navigation_mesh_source_group=""
 DOWN_navigation_mesh_source_group=""
 
+[gui]
+
+theme/custom="uid://ktn1gn6mgayq"
+
 [input]
 
 ui_left={
