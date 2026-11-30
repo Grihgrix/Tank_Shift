@@ -372,8 +372,9 @@ func _physics_process(delta):
 
 func _calculate_new_NPC_destination():
 	var random_position:Vector3 = Vector3.ZERO
-	random_position.x = randf_range((Global.terrain_tile_size * 1), Global.board_total_length.x - (Global.terrain_tile_size * 1))
-	random_position.z = randf_range((Global.terrain_tile_size * 1), - (Global.board_total_length.y - (Global.terrain_tile_size * 1)))
+	var i = 2
+	random_position.x = randf_range((Global.terrain_tile_size * i), Global.board_total_length.x - (Global.terrain_tile_size * i))
+	random_position.z = randf_range((Global.terrain_tile_size * i), - (Global.board_total_length.y - (Global.terrain_tile_size * i)))
 	random_position.y = 0
 	navigation_agent_3d.set_target_position(random_position)
 
