@@ -10,10 +10,7 @@ Tuto followed for ray cast projectiles : https://www.youtube.com/watch?v=vGpFwaL
 
 
 Bugs: 
-- shots sometimes seem to go through NPC (hard to reproduce)
-    - collision shape enabled so not the problem
-    - collision layer and mask identical so not the problem
-    - Raycast probalby not the problem since it can go through 1 player and hit another one later
+- Shift near the edge risk getting the character on the border wall
 
 
 End concept :
