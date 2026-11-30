@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://2mflj7n8qvt4"]
 
 [ext_resource type="Script" uid="uid://c3v6guya0ie8x" path="res://Menu scenes/main_menu.gd" id="1_m3byb"]
-[ext_resource type="Texture2D" uid="uid://uotv5knx0hv4" path="res://Assets/Art/UI/seamless_v2.png" id="2_lyg6o"]
+[ext_resource type="Texture2D" uid="uid://durw80rp0mbcg" path="res://Assets/Art/UI/seamless_v2.png" id="2_lyg6o"]
 [ext_resource type="FontFile" uid="uid://c8xcg5vvivebs" path="res://Assets/Art/UI/Matcha Style.otf" id="2_uodgy"]
-[ext_resource type="AudioStream" uid="uid://cql0th1x1g71m" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="4_jb2s0"]
+[ext_resource type="AudioStream" uid="uid://ckdnttrvurmjt" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="4_jb2s0"]
 
 [node name="Main_menu" type="Control" unique_id=149750301]
 layout_mode = 3
