@@ -1,21 +1,31 @@
 [gd_scene format=3 uid="uid://2mflj7n8qvt4"]
 
 [ext_resource type="Script" uid="uid://c3v6guya0ie8x" path="res://Menu scenes/main_menu.gd" id="1_m3byb"]
+[ext_resource type="Texture2D" uid="uid://durw80rp0mbcg" path="res://Assets/Art/UI/seamless_v2.png" id="2_lyg6o"]
+[ext_resource type="FontFile" uid="uid://c8xcg5vvivebs" path="res://Assets/Art/UI/Matcha Style.otf" id="2_uodgy"]
+[ext_resource type="AudioStream" uid="uid://ckdnttrvurmjt" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="4_jb2s0"]
 
 [node name="Main_menu" type="Control" unique_id=149750301]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -85.0
-offset_top = -22.0
-offset_right = -85.0
-offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m3byb")
 
-[node name="Title_RichTextLabel" type="RichTextLabel" parent="." unique_id=717059768]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1593735961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_lyg6o")
+expand_mode = 2
+stretch_mode = 1
+
+[node name="Title_RichTextLabel" type="Label" parent="." unique_id=292522596]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -28,9 +38,26 @@ offset_right = 246.0
 offset_bottom = -108.0
 grow_horizontal = 2
 grow_vertical = 2
-bbcode_enabled = true
-text = "Super Hard Intense Freaking Tank
-(working title :p)"
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 34
+theme_override_constants/shadow_outline_size = 71
+theme_override_fonts/font = ExtResource("2_uodgy")
+theme_override_font_sizes/font_size = 120
+text = "UNDER THE
+PLAINS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Launch_Button" type="Button" parent="." unique_id=498933435]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 642.0
+offset_right = 1130.0
+offset_bottom = 721.0
+theme_override_font_sizes/font_size = 41
+text = "Launch game"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1367369009]
 layout_mode = 1
@@ -45,8 +72,10 @@ offset_right = 56.0
 offset_bottom = 15.5
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 25
 
 [node name="Mode_selected_Label" type="RichTextLabel" parent="VBoxContainer" unique_id=1077378129]
+visible = false
 layout_mode = 2
 bbcode_enabled = true
 text = "Current difficulty selected: PH"
@@ -54,6 +83,7 @@ fit_content = true
 
 [node name="Difficulty_Container" type="HBoxContainer" parent="VBoxContainer" unique_id=1972817552]
 layout_mode = 2
+theme_override_constants/separation = 35
 
 [node name="Easy_Button" type="Button" parent="VBoxContainer/Difficulty_Container" unique_id=1821256321]
 layout_mode = 2
@@ -70,11 +100,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Hard"
 
-[node name="Launch_Button" type="Button" parent="VBoxContainer" unique_id=498933435]
-layout_mode = 2
-theme_override_font_sizes/font_size = 25
-text = "Launch game"
-
 [node name="Credits_Label" type="Label" parent="." unique_id=1108408276]
 layout_mode = 1
 anchors_preset = 3
@@ -88,9 +113,13 @@ offset_right = -36.0
 offset_bottom = -35.0
 grow_horizontal = 0
 grow_vertical = 0
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_uodgy")
 theme_override_font_sizes/font_size = 25
 text = "Artist : Adrien Lucas
 Developer : Paul Grimaldi"
+horizontal_alignment = 2
+vertical_alignment = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="End_Game_Message_Label" type="RichTextLabel" parent="." unique_id=1069678973]
@@ -106,11 +135,17 @@ offset_right = 160.0
 offset_bottom = -192.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/outline_size = 9
+theme_override_fonts/bold_font = ExtResource("2_uodgy")
 bbcode_enabled = true
-text = "end game"
 fit_content = true
 
+[node name="AudioStreamPlayer_Day" type="AudioStreamPlayer" parent="." unique_id=552504977]
+stream = ExtResource("4_jb2s0")
+volume_db = -20.0
+autoplay = true
+
+[connection signal="pressed" from="Launch_Button" to="." method="_on_launch_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Easy_Button" to="." method="_on_easy_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Medium_Button" to="." method="_on_medium_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Hard_Button" to="." method="_on_hard_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/Launch_Button" to="." method="_on_launch_button_pressed"]

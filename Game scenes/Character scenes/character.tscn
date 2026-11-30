@@ -10,12 +10,30 @@
 [ext_resource type="PackedScene" uid="uid://dod04a7ea1c8k" path="res://Assets/Art/Tank/body.tscn" id="5_yk8nn"]
 [ext_resource type="Script" uid="uid://b3nr0oxlomtmq" path="res://addons/imjp94.yafsm/src/StateMachinePlayer.gd" id="7_cv6ge"]
 [ext_resource type="Resource" uid="uid://4enqsgp2vgxl" path="res://Game scenes/Character scenes/States/Character_State_Machine.tres" id="8_ufa4k"]
+[ext_resource type="AudioStream" uid="uid://dbve4aeldk2xv" path="res://Game scenes/Character scenes/Fight, Impact, Kick, Soft, Body Impact, Short 02 SND85345 1.ogg" id="8_w00cs"]
+[ext_resource type="AudioStream" uid="uid://dpvunyjx83cv8" path="res://Game scenes/Character scenes/Fight, Impact, Kick, Soft, Body Impact, Short 02 SND85345 3.ogg" id="9_1xrgu"]
 [ext_resource type="PackedScene" uid="uid://no1sss2jt3ms" path="res://Assets/Art/Tank/fx_explosion_big.tscn" id="9_cv6ge"]
+[ext_resource type="AudioStream" uid="uid://c62rynwckhlgp" path="res://Game scenes/Character scenes/Fight, Impact, Kick, Soft, Body Impact, Short 02 SND85345 4.ogg" id="10_p2cyq"]
+[ext_resource type="AudioStream" uid="uid://bfbjxm4ppwjfy" path="res://Game scenes/Character scenes/Fight, Impact, Kick, Soft, Body Impact, Short 02 SND85345 5.ogg" id="11_d578a"]
 [ext_resource type="Shader" uid="uid://bfunqpa85kksr" path="res://Assets/Art/Tank/under_indicator_shader.gdshader" id="12_8x8i8"]
+[ext_resource type="AudioStream" uid="uid://bc750lkdu3eq" path="res://Game scenes/Character scenes/Mechanical, Ratchet, Deisgned, Loop, Fast SND87595 S00.ogg" id="12_p2cyq"]
 [ext_resource type="Script" uid="uid://b0v7qt4hgfxll" path="res://Game scenes/Character scenes/hp_holder.gd" id="13_gra5t"]
 [ext_resource type="PackedScene" uid="uid://c7bl44frucgg" path="res://Assets/Art/UI/hp_bullet.tscn" id="14_fbnvg"]
 [ext_resource type="Material" uid="uid://b4gpviqu86xaq" path="res://Assets/Art/UI/mat_bullet_full.tres" id="15_rnbln"]
 [ext_resource type="Material" uid="uid://ch5pnmwgrfalt" path="res://Assets/Art/UI/mat_bullet_empty.tres" id="16_0cpcb"]
+[ext_resource type="AudioStream" uid="uid://bpg1l0xg0sls6" path="res://Game scenes/Character scenes/Explosions, Real, Heavy Blasts, Stone Rubble Debris SND122488 S00.ogg" id="21_1xrgu"]
+[ext_resource type="AudioStream" uid="uid://dyq4bj2oo18gr" path="res://Game scenes/Character scenes/Vehicles, Farm, Vintage Tractor, Ursus C 355 S4002, Engine, Idle, Loop, Perspective 1 SND153851 S00.ogg" id="23_d578a"]
+[ext_resource type="AudioStream" uid="uid://ck8x0n4qoucp3" path="res://Game scenes/Character scenes/Swooshes, Whoosh, Noisy, Dull SND55000 2.ogg" id="24_qdm5a"]
+[ext_resource type="AudioStream" uid="uid://bjljob1utf28l" path="res://Game scenes/Character scenes/Swooshes, Whoosh, Noisy, Dull SND55000.ogg" id="25_id4he"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_nr5eq"]
+random_pitch = 1.0594631
+random_volume_offset_db = 3.0
+streams_count = 4
+stream_0/stream = ExtResource("8_w00cs")
+stream_1/stream = ExtResource("9_1xrgu")
+stream_2/stream = ExtResource("10_p2cyq")
+stream_3/stream = ExtResource("11_d578a")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f7ppj"]
 size = Vector3(2.1823273, 1.2637701, 2.878065)
@@ -61,6 +79,16 @@ scale_curve = SubResource("CurveTexture_20g6y")
 
 [sub_resource type="SphereMesh" id="SphereMesh_gra5t"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1xrgu"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("21_1xrgu")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vqmwc"]
+streams_count = 2
+stream_0/stream = ExtResource("24_qdm5a")
+stream_1/stream = ExtResource("25_id4he")
+
 [node name="Character" type="CharacterBody3D" unique_id=1998404675 node_paths=PackedStringArray("colored_meshes", "dead_meshs_position", "particle_trails")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
 collision_layer = 3
@@ -95,8 +123,14 @@ script = ExtResource("3_y3tpf")
 wait_time = 0.001
 one_shot = true
 
+[node name="AudioStreamPlayer3D_Shoot" type="AudioStreamPlayer3D" parent="Proto_tank/Tourelle/Head/Shooter" unique_id=1462538732]
+stream = SubResource("AudioStreamRandomizer_nr5eq")
+
 [node name="Dead_Head_Pos" type="Node3D" parent="Proto_tank/Tourelle" unique_id=369363596]
 transform = Transform3D(-0.5421155, -0.54459274, 0.639945, -0.34445372, 0.83865964, 0.42190236, -0.766461, 0.008288354, -0.64223737, -0.5176862, -0.09153372, -0.0051)
+
+[node name="AudioStreamPlayer3D_Rotation" type="AudioStreamPlayer3D" parent="Proto_tank/Tourelle" unique_id=659038685]
+stream = ExtResource("12_p2cyq")
 
 [node name="Body" parent="Proto_tank" unique_id=1597050894 instance=ExtResource("5_yk8nn")]
 transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -4.3711385e-08, 0, -1.08, -0.0051)
@@ -199,6 +233,19 @@ angle_offset_between_bullets = 35.0
 bullet_scene = ExtResource("14_fbnvg")
 bullet_full_material = ExtResource("15_rnbln")
 bullet_empty_material = ExtResource("16_0cpcb")
+
+[node name="AudioStreamPlayer3D_Explosion" type="AudioStreamPlayer3D" parent="." unique_id=1637431562]
+stream = SubResource("AudioStreamRandomizer_1xrgu")
+volume_db = -20.0
+
+[node name="AudioStreamPlayer3D_Move" type="AudioStreamPlayer3D" parent="." unique_id=442865288]
+stream = ExtResource("23_d578a")
+unit_size = 2.0
+autoplay = true
+max_distance = 75.0
+
+[node name="AudioStreamPlayer3D_Shift" type="AudioStreamPlayer3D" parent="." unique_id=488140389]
+stream = SubResource("AudioStreamRandomizer_vqmwc")
 
 [connection signal="transited" from="StateMachinePlayer" to="." method="_on_state_machine_player_transited"]
 [connection signal="body_entered" from="Enemy_Detection" to="." method="_on_enemy_detection_body_entered"]

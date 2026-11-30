@@ -5,8 +5,12 @@ extends RayCast3D
 #@export var speed:int = Global.projectile_speed
 
 @onready var particles : GPUParticles3D = $GPUParticles3D
+@onready var explosion_wall = $AudioStreamPlayer3D_ExplosionWall
+@onready var explosion_tank = $AudioStreamPlayer3D_ExplosionTank
 @export var explosion_scene: PackedScene
 var shooter_is_player:bool
+
+var hit_character:bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -40,6 +44,7 @@ func _physics_process(delta):
 			# Damage the collider
 			collider.hp -= 1 #Global.projectile_damage
 			collider.on_hp_changed.emit(collider.hp) # Emit the signal to update the UI
+			hit_character = true
 
 			# Implement character death
 			if collider.hp <= 0:
@@ -48,7 +53,7 @@ func _physics_process(delta):
 				# Update living NPC count
 				if not collider.is_player:
 					Global.living_npc_count -= 1
-		
+
 			# game over check
 			if collider.is_player and collider.hp <= 0:
 				# Use the global variable to trigger the end game at the main level
@@ -58,12 +63,19 @@ func _physics_process(delta):
 				# Use the global variable to trigger the end game at the main level
 				Global.player_won = true
 				Global.game_is_over = true
-		
+
 		# Depsawn projectile if we had a collision
 		despawn_projectile()
 
 
 func despawn_projectile():
+	if hit_character:
+		explosion_tank.reparent(get_tree().current_scene)
+		explosion_tank.play()
+	else:
+		explosion_wall.reparent(get_tree().current_scene)
+		explosion_wall.play()
+
 	# Keep the particles visible until they finish disappearing
 	particles.reparent(get_tree().current_scene)
 	particles.emitting = false

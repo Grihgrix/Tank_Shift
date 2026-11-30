@@ -77,6 +77,11 @@ signal on_shift(shifter_id:int, shifter_is_up_or_down:int)
 var current_tile:Node
 @onready var collision_shape_3d = $CollisionShape3D
 
+@onready var audio_explosion = $AudioStreamPlayer3D_Explosion
+@onready var audio_move : AudioStreamPlayer3D = $AudioStreamPlayer3D_Move
+@export var audio_max_move_volume_db:float = 0
+@export var audio_max_move_speed_:float = 10
+
 
 
 
@@ -86,10 +91,12 @@ func _ready():
 		Global.player_character = self
 		# Assign the right amount of HP at the begining of the game depending on dificulty selected
 		hp = Global.player_starting_hp
+		audio_max_move_volume_db *= 1.5
 	else:
 		# Assign the right amount of HP at the begining of the game depending on dificulty selected
 		hp = Global.npc_starting_hp
-	
+		audio_move.pitch_scale = 1.5
+
 	# Ensires no immediate shift happens at game start
 	npc_shift_timer.start(randf_range(4,10))
 	# Intialize character spawn position
@@ -138,11 +145,11 @@ func _physics_process(delta):
 	var Current_Tile_X:int = round(global_position.x / (Global.terrain_tile_size + Global.space_between_tiles))
 	var Current_Tile_Y:int = -(round(global_position.z / (Global.terrain_tile_size + Global.space_between_tiles)))
 	current_tile_id = (Current_Tile_X * 10000) + Current_Tile_Y
-	
+
 	##############
 	# Self-shift #
 	##############
-	
+
 	# Upside-down shift command capture
 	if is_player and is_alive and Input.is_action_just_pressed("ui_accept") and shift_timer.is_stopped():
 		# Start the cooldown
@@ -204,7 +211,7 @@ func _physics_process(delta):
 		# Tourelle orientation fix
 		group_tourelle.rotation.x = 0
 		group_tourelle.rotation.z = 0
-		
+
 		# Restart timer
 		#character_orientation_check_timer.start(1)
 	
@@ -334,7 +341,7 @@ func _physics_process(delta):
 		# if current state is not exploration
 		velocity.x = 0
 		velocity.z = 0
-	
+
 	#########################################
 	# Controlled player movements movements #
 	#########################################
@@ -365,6 +372,7 @@ func _physics_process(delta):
 	# Apply movement #
 	##################
 	move_and_slide()
+	audio_move.volume_db = lerp(-80., audio_max_move_volume_db, velocity.length() / audio_max_move_speed_)
 
 
 
@@ -449,3 +457,6 @@ func death():
 	for mesh in dead_meshs_position.keys():
 		mesh.position = dead_meshs_position[mesh].position
 		mesh.rotation = dead_meshs_position[mesh].rotation
+	if is_player:
+		audio_explosion.volume_db -= -20
+	audio_explosion.play()

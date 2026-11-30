@@ -15,6 +15,7 @@ var projectiles_node:Node
 @onready var tourelle = $"../../Tourelle"
 @onready var shooter_timer = $Shooter_Timer
 @onready var npc_is_shooting_timer = $"../../../../NPC_is_Shooting_Timer"
+@onready var audio_shoot = $AudioStreamPlayer3D_Shoot
 
 
 
@@ -25,15 +26,15 @@ func _ready():
 
 
 func _physics_process(delta):
-	
+
 	if npc_is_shooting_timer.is_stopped():
 		npc_is_shooting_timer.start(round(randf_range(1,3)))
 		if character.npc_is_shooting:
 			character.npc_is_shooting = false
 		else:
 			character.npc_is_shooting = true
-	
-	
+
+
 	if character.is_player and character.is_alive and Input.is_action_just_released("Shoot") and shooter_timer.is_stopped():
 		shooter_timer.start(Global.shoot_cooldown)
 		shoot_rc()
@@ -47,5 +48,6 @@ func shoot_rc():
 		var projectile_rc:Node = PROJECTILE_RC.instantiate() # Intantiate new projectile
 		projectiles_node.add_child(projectile_rc)
 		projectile_rc.global_transform = global_transform
+		audio_shoot.play()
 		# The shooter_is_player is used to avoid friendly fire
 		projectile_rc.shooter_is_player = character.is_player

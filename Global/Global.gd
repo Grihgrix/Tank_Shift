@@ -114,8 +114,8 @@ func End_of_game(player_won:bool):
 	if player_won:
 		End_Game_Message = "[center][b][font_size=25][color=green]You won !"
 	else:
-		End_Game_Message = "[center][b][font_size=25][color=red]Game over [/color]\n" + str(living_npc_count) + " ennemies remaining"
-	
+		End_Game_Message = "[center][b][font_size=25][color=#ff5252]Game over [/color]\n" + str(living_npc_count) + " ennemies remaining"
+
 	# Wait a short while so player can see the game over message
 	await get_tree().create_timer(3).timeout
 	

@@ -8,17 +8,20 @@
 [ext_resource type="Environment" uid="uid://bflqurmk032wp" path="res://Assets/Art/environment.tres" id="3_t4wav"]
 [ext_resource type="Script" uid="uid://dp1yfro7los1n" path="res://Assets/Art/UI/ui_main.gd" id="7_1ks6l"]
 [ext_resource type="Script" uid="uid://ba6g8vg1fh11v" path="res://Game scenes/message_to_player_rich_text_label.gd" id="7_6wwmr"]
+[ext_resource type="FontFile" uid="uid://c8xcg5vvivebs" path="res://Assets/Art/UI/Matcha Style.otf" id="7_j8d1f"]
 [ext_resource type="Shader" uid="uid://o7n5swf0ydbk" path="res://Assets/Art/UI/shader_cooldown.gdshader" id="7_pt6ck"]
-[ext_resource type="Texture2D" uid="uid://cw72i5j263dy0" path="res://Assets/Art/UI/Shift_Cooldown_Sprite.png" id="9_rbw53"]
+[ext_resource type="Texture2D" uid="uid://r3k71gxdl4wt" path="res://Assets/Art/UI/Shift_Cooldown_Sprite.png" id="9_rbw53"]
 [ext_resource type="PackedScene" uid="uid://b5drmpm4bb5wx" path="res://Assets/Art/UI/enemy_icon.tscn" id="10_dk1c1"]
-[ext_resource type="Texture2D" uid="uid://du4obna5gfi3n" path="res://Assets/Art/UI/Icon_Ennemy_Alive.png" id="10_gwlv8"]
-[ext_resource type="Texture2D" uid="uid://coiuem8s4i584" path="res://Assets/Art/UI/Icon_Ennemy_Dead.png" id="11_dk1c1"]
-[ext_resource type="Texture2D" uid="uid://baswitvw0tt4p" path="res://Assets/Art/UI/keyboard_space.png" id="11_gwlv8"]
+[ext_resource type="Texture2D" uid="uid://bka1a7i0o3xbc" path="res://Assets/Art/UI/Icon_Ennemy_Alive.png" id="10_gwlv8"]
+[ext_resource type="Texture2D" uid="uid://duehf2oltgfsj" path="res://Assets/Art/UI/Icon_Ennemy_Dead.png" id="11_dk1c1"]
+[ext_resource type="Texture2D" uid="uid://b3sf7qpsamu4j" path="res://Assets/Art/UI/keyboard_space.png" id="11_gwlv8"]
 [ext_resource type="Shader" uid="uid://dn5umjnjr74ea" path="res://Assets/Art/UI/cursor.gdshader" id="14_0b3sp"]
-[ext_resource type="Texture2D" uid="uid://bkr1ony5qp53" path="res://Assets/Art/UI/cursor_base.png" id="15_5s6tv"]
-[ext_resource type="Texture2D" uid="uid://crikbki1060kl" path="res://Assets/Art/UI/cursor_full.png" id="16_6wwmr"]
-[ext_resource type="Texture2D" uid="uid://js7sxjt4a5kv" path="res://Assets/Art/UI/cursor_mask.png" id="17_j8d1f"]
-[ext_resource type="Texture2D" uid="uid://dyw8e00sqlxe7" path="res://Assets/Art/UI/cursor_stroke.png" id="18_pl16f"]
+[ext_resource type="Texture2D" uid="uid://cxlbo3r1rn64j" path="res://Assets/Art/UI/cursor_base.png" id="15_5s6tv"]
+[ext_resource type="Texture2D" uid="uid://6rit2j8vc053" path="res://Assets/Art/UI/cursor_full.png" id="16_6wwmr"]
+[ext_resource type="Texture2D" uid="uid://cmbxkcshhslg" path="res://Assets/Art/UI/cursor_mask.png" id="17_j8d1f"]
+[ext_resource type="Texture2D" uid="uid://u401oaub7vq5" path="res://Assets/Art/UI/cursor_stroke.png" id="18_pl16f"]
+[ext_resource type="AudioStream" uid="uid://cql0th1x1g71m" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="21_xvui8"]
+[ext_resource type="AudioStream" uid="uid://fxjub1mmhk7w" path="res://Game scenes/Terrain scenes/Ambience, Insect, Countryside, Intense Crickets, Close To House, Night 01 SND153191 S00.ogg" id="22_o1bj6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1ua0y"]
 sky_top_color = Color(0.24303111, 0.5143662, 0.861148, 1)
@@ -168,6 +171,9 @@ offset_right = 187.0
 offset_bottom = 58.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/outline_size = 9
+theme_override_fonts/normal_font = ExtResource("7_j8d1f")
+theme_override_fonts/bold_font = ExtResource("7_j8d1f")
 bbcode_enabled = true
 text = "Message to player placeholder"
 script = ExtResource("7_6wwmr")
@@ -324,3 +330,13 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_enabled = true
 offset_transform_position_ratio = Vector2(-0.5, -0.5)
+
+[node name="AudioStreamPlayer_Day" type="AudioStreamPlayer" parent="." unique_id=127272187]
+stream = ExtResource("21_xvui8")
+volume_db = -80.0
+autoplay = true
+
+[node name="AudioStreamPlayer_Night" type="AudioStreamPlayer" parent="." unique_id=370408832]
+stream = ExtResource("22_o1bj6")
+volume_db = -80.0
+autoplay = true

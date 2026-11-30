@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://8phnf5pjmac0" path="res://Game scenes/Character scenes/projectile_rc.gd" id="1_21kgf"]
 [ext_resource type="PackedScene" uid="uid://mymu6kvb6f6k" path="res://Assets/Art/Tank/projectile.tscn" id="2_20g6y"]
 [ext_resource type="PackedScene" uid="uid://h544dcdf148c" path="res://Assets/Art/Tank/fx_explosion_small.tscn" id="2_rh17j"]
+[ext_resource type="AudioStream" uid="uid://6la45b8mujtu" path="res://Game scenes/Character scenes/Crackling Flames (Loop) by NickTayloe Id-813328 S00.ogg" id="4_5uk26"]
+[ext_resource type="AudioStream" uid="uid://dpsxons32ad4o" path="res://Game scenes/Character scenes/Bullets, Impact, Hit, Metal 01 SND50289 1.ogg" id="5_1tojx"]
+[ext_resource type="AudioStream" uid="uid://bd48qtpjclcte" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973 1.ogg" id="5_3lwmx"]
+[ext_resource type="AudioStream" uid="uid://iexidmsygf6o" path="res://Game scenes/Character scenes/Bullets, Impact, Hit, Metal 01 SND50289 2.ogg" id="6_f22ph"]
+[ext_resource type="AudioStream" uid="uid://c0xrn76fcue6i" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973 2.ogg" id="6_t71gk"]
+[ext_resource type="AudioStream" uid="uid://dtm8twh6o5kmf" path="res://Game scenes/Character scenes/Bullets, Impact, Hit, Metal 01 SND50289.ogg" id="7_3lwmx"]
+[ext_resource type="AudioStream" uid="uid://b2o135et76akc" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973 3.ogg" id="7_n4jto"]
+[ext_resource type="AudioStream" uid="uid://b2lqgqu7xadc5" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973 4.ogg" id="8_m02l2"]
+[ext_resource type="AudioStream" uid="uid://ww2krb7yt6e0" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973.ogg" id="9_vkdms"]
 
 [sub_resource type="Curve" id="Curve_20g6y"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.92567575, 0), 0.0, 0.0, 0, 0]
@@ -21,6 +30,29 @@ scale_max = 0.5
 scale_curve = SubResource("CurveTexture_20g6y")
 
 [sub_resource type="SphereMesh" id="SphereMesh_nr5eq"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_gywke"]
+random_pitch = 1.0594631
+random_volume_offset_db = 4.0
+streams_count = 1
+stream_0/stream = ExtResource("4_5uk26")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1xrgu"]
+random_pitch = 1.3348398
+random_volume_offset_db = 2.0
+streams_count = 5
+stream_0/stream = ExtResource("5_3lwmx")
+stream_1/stream = ExtResource("6_t71gk")
+stream_2/stream = ExtResource("7_n4jto")
+stream_3/stream = ExtResource("8_m02l2")
+stream_4/stream = ExtResource("9_vkdms")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_m02l2"]
+random_pitch = 1.3348398
+streams_count = 3
+stream_0/stream = ExtResource("5_1tojx")
+stream_1/stream = ExtResource("6_f22ph")
+stream_2/stream = ExtResource("7_3lwmx")
 
 [node name="Projectile" type="RayCast3D" unique_id=679734095]
 top_level = true
@@ -45,5 +77,20 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 amount = 75
 process_material = SubResource("ParticleProcessMaterial_vqmwc")
 draw_pass_1 = SubResource("SphereMesh_nr5eq")
+
+[node name="AudioStreamPlayer3D_Loop" type="AudioStreamPlayer3D" parent="." unique_id=460323635]
+stream = SubResource("AudioStreamRandomizer_gywke")
+autoplay = true
+max_distance = 50.0
+doppler_tracking = 2
+
+[node name="AudioStreamPlayer3D_ExplosionWall" type="AudioStreamPlayer3D" parent="." unique_id=2061058985]
+stream = SubResource("AudioStreamRandomizer_1xrgu")
+max_distance = 50.0
+
+[node name="AudioStreamPlayer3D_ExplosionTank" type="AudioStreamPlayer3D" parent="." unique_id=1290407297]
+stream = SubResource("AudioStreamRandomizer_m02l2")
+volume_db = -10.0
+max_distance = 50.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
