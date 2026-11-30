@@ -18,7 +18,7 @@
 [ext_resource type="Material" uid="uid://ch5pnmwgrfalt" path="res://Assets/Art/UI/mat_bullet_empty.tres" id="16_0cpcb"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f7ppj"]
-size = Vector3(2.1823273, 1.7274437, 2.8248138)
+size = Vector3(2.1823273, 1.2637701, 2.878065)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wltj5"]
 radius = 15.0
@@ -65,7 +65,6 @@ scale_curve = SubResource("CurveTexture_20g6y")
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, 0, 0)
 collision_layer = 3
 collision_mask = 3
-axis_lock_linear_y = true
 script = ExtResource("1_0wov1")
 team_a_mat = ExtResource("4_cv6ge")
 team_b_mat = ExtResource("3_php0s")
@@ -89,7 +88,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 surface_material_override/0 = ExtResource("3_php0s")
 
 [node name="Shooter" type="Node3D" parent="Proto_tank/Tourelle/Head" unique_id=967923646]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0.36, 0)
+transform = Transform3D(-4.3711395e-08, 0, -1, 0, 1, 0, 1, 0, -4.3711395e-08, 1.6851791, 0.35999995, 1.2465574e-08)
 script = ExtResource("3_y3tpf")
 
 [node name="Shooter_Timer" type="Timer" parent="Proto_tank/Tourelle/Head/Shooter" unique_id=623596999]
@@ -107,8 +106,9 @@ surface_material_override/0 = ExtResource("3_php0s")
 transform = Transform3D(-0.1190871, -0.17818087, -0.97676504, -0.12940438, 0.9781599, -0.16265836, 0.98441494, 0.10702714, -0.13954362, 0.014311792, -1.1978832, -0.0051119328)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=931742010]
-transform = Transform3D(0.9999649, 0, 0, 0, 0.9999649, 0, 0, 0, 1, 0.0062027, 1.3107362, -0.0024032593)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0062026954, 1.0789086, -0.014407158)
 shape = SubResource("BoxShape3D_f7ppj")
+debug_color = Color(1, 0, 0.16666698, 0.69803923)
 
 [node name="Shift_Timer" type="Timer" parent="." unique_id=983244169]
 wait_time = 3.0

@@ -10,7 +10,7 @@ Tuto followed for ray cast projectiles : https://www.youtube.com/watch?v=vGpFwaL
 
 
 Bugs: 
-- shots sometimes seem to go through NPC (hard to reproduce) 
+- Shift near the edge risk getting the character on the border wall
 
 
 End concept :

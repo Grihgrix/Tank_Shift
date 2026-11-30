@@ -74,11 +74,14 @@ signal on_shift(shifter_id:int, shifter_is_up_or_down:int)
 @onready var character_orientation_check_timer:Timer = $Character_orientation_check_Timer
 @onready var group_tourelle = $Proto_tank/Tourelle
 
+var current_tile:Node
+@onready var collision_shape_3d = $CollisionShape3D
 
 
 
 
 func _ready():
+	current_tile = get_parent()
 	if is_player:
 		Global.player_character = self
 		# Assign the right amount of HP at the begining of the game depending on dificulty selected
@@ -108,10 +111,26 @@ func _ready():
 
 
 func _physics_process(delta):
+	# Check if in shift and update shift status
+	current_tile = get_parent()
+	if current_tile.tile_in_shift:
+		not_in_shift = false
+		collision_shape_3d.disabled = true
+	else:
+		not_in_shift = true
+		collision_shape_3d.disabled = false
+	
+	if is_player:
+		print("collision_shape_3d.disabled = " + str(character_id) + " - " + str(collision_shape_3d.disabled))
+		#print("collision_layer = " + str(collision_layer) + " mask = " + str(collision_mask))
+	
 	# Get the current state of the state machine for this character
 	current_state = state_machine_player.get_current()
 	#label_3d.text = str(character_id) + " state = " + current_state
 	label_3d.text = str(hp)
+	
+	if is_player:
+		print(not_in_shift)
 	
 	########################################
 	# Find the tile id the character is on #
@@ -158,25 +177,28 @@ func _physics_process(delta):
 			# Trigger reparenting (in the main script)
 			Global.self_shift_requested = true
 			# Trigger shift of current parent
-			var current_tile:Node = get_parent()
+			#current_tile = get_parent()
 			current_tile.self_shift_requested = true
 
 	###############################################
 	# Check if character is not flat on the floor #
 	###############################################
 
-	if is_alive and not_in_shift and character_orientation_check_timer.is_stopped():
+	#if is_alive and not_in_shift:# and character_orientation_check_timer.is_stopped():
+	if is_alive and not current_tile.tile_in_shift:
+		global_position.y = 0 # Ensure we remain above ground
+		velocity.y = 0
+		#if is_player:
+		#	print("Reset all" + str(global_position))
 		if round(global_rotation.x * 10) != 0 :
 			# If x rotation is no longer close to 0 we put it back to 0
 			global_rotation.x = 0
-			global_position.y = 0 # Ensure we remain above ground
 			
 		if round(global_rotation.z * 10) != 0 and  abs(round(global_rotation.z * 100)/100) != 3.14:
 			if abs(global_rotation.z) <= 1:
 				global_rotation.z = 0
 			else:
 				global_rotation.z = PI
-			global_position.y = 0 # Ensure we remain above ground
 			
 		
 		# Tourelle orientation fix
@@ -184,7 +206,7 @@ func _physics_process(delta):
 		group_tourelle.rotation.z = 0
 		
 		# Restart timer
-		character_orientation_check_timer.start(1)
+		#character_orientation_check_timer.start(1)
 	
 	#######################################
 	# NPC behaviours related timer checks #

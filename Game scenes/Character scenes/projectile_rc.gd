@@ -20,6 +20,7 @@ func _process(delta):
 func _physics_process(delta):
 	# Move the projectile forward at set speed
 	position += global_basis * Vector3.FORWARD * Global.projectile_speed * delta
+	
 	# Update check where the projectile is going next
 	target_position = Vector3.FORWARD * Global.projectile_speed * delta
 	# Ensure raycast is fully updating
@@ -33,7 +34,7 @@ func _physics_process(delta):
 		# Stop the projectile from moving
 		set_physics_process(false)
 
-		# Detecti if we hit a character
+		# Detect if we hit a character
 		collider = get_collider()
 		if collider is CharacterBody3D and collider.is_alive and shooter_is_player != collider.is_player:
 			# Damage the collider

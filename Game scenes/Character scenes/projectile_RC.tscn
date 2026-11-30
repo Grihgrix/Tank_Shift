@@ -24,6 +24,7 @@ scale_curve = SubResource("CurveTexture_20g6y")
 
 [node name="Projectile" type="RayCast3D" unique_id=679734095]
 top_level = true
+hit_from_inside = true
 script = ExtResource("1_21kgf")
 explosion_scene = ExtResource("2_rh17j")
 
