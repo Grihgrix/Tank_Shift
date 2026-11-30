@@ -29,6 +29,7 @@ extends Node
 
 # Game over
 @onready var message_to_player_rich_text_label = $Player/Camera3D2/Message_to_player_RichTextLabel
+@onready var game_over_acknowledged:bool = false
 
 
 
@@ -53,7 +54,8 @@ func _process(delta):
 
 	_update_lighting()
 
-	if Global.game_is_over:
+	if Global.game_is_over and not game_over_acknowledged:
+		game_over_acknowledged = true
 		message_to_player_rich_text_label.visible = true
 		# check if it is because of the player's death
 		if not player.is_alive:

@@ -1,16 +1,7 @@
 To Do : 
 
-- Balance the game (faster turn, slower projectiles ?)
-- Add sounds
-- Make the menu pretty
-
-
 ray cast https://www.gdquest.com/library/raycast_introduction/
 Tuto followed for ray cast projectiles : https://www.youtube.com/watch?v=vGpFwaLUG4U
-
-
-Bugs: 
-- Shift near the edge risk getting the character on the border wall
 
 
 End concept :
