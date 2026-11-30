@@ -187,6 +187,7 @@ func _physics_process(delta):
 	#if is_alive and not_in_shift:# and character_orientation_check_timer.is_stopped():
 	if is_alive and not current_tile.tile_in_shift:
 		global_position.y = 0 # Ensure we remain above ground
+		velocity.y = 0
 		#if is_player:
 		#	print("Reset all" + str(global_position))
 		if round(global_rotation.x * 10) != 0 :
