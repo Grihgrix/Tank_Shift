@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3v6guya0ie8x" path="res://Menu scenes/main_menu.gd" id="1_m3byb"]
 [ext_resource type="Texture2D" uid="uid://uotv5knx0hv4" path="res://Assets/Art/UI/seamless_v2.png" id="2_lyg6o"]
 [ext_resource type="FontFile" uid="uid://c8xcg5vvivebs" path="res://Assets/Art/UI/Matcha Style.otf" id="2_uodgy"]
+[ext_resource type="AudioStream" uid="uid://cql0th1x1g71m" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="4_jb2s0"]
 
 [node name="Main_menu" type="Control" unique_id=149750301]
 layout_mode = 3
@@ -138,6 +139,11 @@ theme_override_constants/outline_size = 9
 theme_override_fonts/bold_font = ExtResource("2_uodgy")
 bbcode_enabled = true
 fit_content = true
+
+[node name="AudioStreamPlayer_Day" type="AudioStreamPlayer" parent="." unique_id=552504977]
+stream = ExtResource("4_jb2s0")
+volume_db = -20.0
+autoplay = true
 
 [connection signal="pressed" from="Launch_Button" to="." method="_on_launch_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Easy_Button" to="." method="_on_easy_button_pressed"]

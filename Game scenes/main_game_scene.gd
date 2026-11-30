@@ -22,6 +22,10 @@ extends Node
 @onready var day_light = $Day_Light
 @onready var night_light = $Night_Light
 @onready var world_environment = $WorldEnvironment
+@onready var audio_day = $AudioStreamPlayer_Day
+@onready var audio_night = $AudioStreamPlayer_Night
+
+@export var ambient_volume_db:float = -20.
 
 # Game over
 @onready var message_to_player_rich_text_label = $Player/Camera3D2/Message_to_player_RichTextLabel
@@ -46,9 +50,9 @@ func _process(delta):
 
 	if Global.navigation_mesh_bake_requested:
 		_refresh_navigation_region()
-	
+
 	_update_lighting()
-	
+
 	if Global.game_is_over:
 		message_to_player_rich_text_label.visible = true
 		# check if it is because of the player's death
@@ -78,9 +82,11 @@ func _refresh_navigation_region():
 var day_amount = 1.0 # 1.0 = day, -1.0 = night
 func _update_lighting():
 	var new_day_amount = player.global_basis.y.dot(Vector3.UP)
-	
+
 	if new_day_amount != day_amount:
 		day_amount = new_day_amount
+		audio_day.volume_db = lerp(-80., ambient_volume_db, day_amount)
+		audio_night.volume_db = lerp(-80., ambient_volume_db, -day_amount)
 		if day_amount > 0:
 			world_environment.environment = day_environment
 			day_light.visible = true
