@@ -75,6 +75,8 @@ signal on_shift(shifter_id:int, shifter_is_up_or_down:int)
 @onready var group_tourelle = $Proto_tank/Tourelle
 
 var current_tile:Node
+@onready var collision_shape_3d = $CollisionShape3D
+
 
 
 
@@ -113,8 +115,14 @@ func _physics_process(delta):
 	current_tile = get_parent()
 	if current_tile.tile_in_shift:
 		not_in_shift = false
+		collision_shape_3d.disabled = true
 	else:
 		not_in_shift = true
+		collision_shape_3d.disabled = false
+	
+	if is_player:
+		print("collision_shape_3d.disabled = " + str(character_id) + " - " + str(collision_shape_3d.disabled))
+		#print("collision_layer = " + str(collision_layer) + " mask = " + str(collision_mask))
 	
 	# Get the current state of the state machine for this character
 	current_state = state_machine_player.get_current()
@@ -179,8 +187,8 @@ func _physics_process(delta):
 	#if is_alive and not_in_shift:# and character_orientation_check_timer.is_stopped():
 	if is_alive and not current_tile.tile_in_shift:
 		global_position.y = 0 # Ensure we remain above ground
-		if is_player:
-			print("Reset all" + str(global_position))
+		#if is_player:
+		#	print("Reset all" + str(global_position))
 		if round(global_rotation.x * 10) != 0 :
 			# If x rotation is no longer close to 0 we put it back to 0
 			global_rotation.x = 0
