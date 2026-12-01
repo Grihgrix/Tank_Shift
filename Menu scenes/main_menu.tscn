@@ -33,9 +33,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -298.0
-offset_top = -442.0
+offset_top = -415.0
 offset_right = 313.0
-offset_bottom = -16.0
+offset_bottom = -251.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
@@ -45,8 +45,31 @@ theme_override_constants/outline_size = 34
 theme_override_constants/shadow_outline_size = 71
 theme_override_fonts/font = ExtResource("2_uodgy")
 theme_override_font_sizes/font_size = 120
-text = "UNDER THE
-PLAINS"
+text = "UNDER THE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title_RichTextLabel2" type="Label" parent="." unique_id=410146902]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -322.0
+offset_top = -299.0
+offset_right = 289.0
+offset_bottom = -143.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.24705882)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 34
+theme_override_constants/shadow_outline_size = 71
+theme_override_fonts/font = ExtResource("2_uodgy")
+theme_override_font_sizes/font_size = 132
+text = "PLAINS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -58,6 +81,19 @@ offset_right = 1130.0
 offset_bottom = 721.0
 theme_override_font_sizes/font_size = 41
 text = "Launch game"
+
+[node name="Fullscreen_Button" type="Button" parent="." unique_id=958440275]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = -106.0
+offset_right = 299.0
+offset_bottom = -47.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Fullscreen"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1367369009]
 layout_mode = 1
@@ -146,6 +182,7 @@ volume_db = -20.0
 autoplay = true
 
 [connection signal="pressed" from="Launch_Button" to="." method="_on_launch_button_pressed"]
+[connection signal="pressed" from="Fullscreen_Button" to="." method="_on_fullscreen_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Easy_Button" to="." method="_on_easy_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Medium_Button" to="." method="_on_medium_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/Difficulty_Container/Hard_Button" to="." method="_on_hard_button_pressed"]

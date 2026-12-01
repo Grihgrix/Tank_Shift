@@ -99,3 +99,11 @@ func _set_terrain_dimensions(map_shape_factor:int):
 	Global.corner_tile_id_2 = (0 * 10000) + Global.terrain_dimension.y - 1
 	Global.corner_tile_id_3 = ((Global.terrain_dimension.x - 1) * 10000) + 0
 	Global.corner_tile_id_4 = ((Global.terrain_dimension.x - 1) * 10000) + Global.terrain_dimension.y - 1
+
+
+func _on_fullscreen_button_pressed() -> void:
+	var current_mode := DisplayServer.window_get_mode()
+	if current_mode == DisplayServer.WINDOW_MODE_FULLSCREEN or current_mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
