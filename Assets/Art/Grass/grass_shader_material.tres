@@ -1,6 +1,8 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://8xp4j3d3bkrf"]
 
 [ext_resource type="Shader" uid="uid://22rj1j52jg4c" path="res://Assets/Art/Grass/grass_shader.gdshader" id="1_gh3vk"]
+[ext_resource type="Texture2D" uid="uid://dyquigf356rj" path="res://Assets/Art/Grass/noiseTexture.png" id="2_f8umy"]
+[ext_resource type="Texture2D" uid="uid://vmlrvr33munv" path="res://Assets/Art/Grass/weed-test.png" id="3_64u30"]
 
 [sub_resource type="Gradient" id="Gradient_xs72y"]
 interpolation_mode = 1
@@ -10,16 +12,10 @@ colors = PackedColorArray(0.09848334, 0.19, 0.028499994, 1, 0.51526666, 0.59, 0.
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_cnt1e"]
 gradient = SubResource("Gradient_xs72y")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gh3vk"]
-load_path = "res://.godot/imported/noiseTexture.png-920b4adc08ecbabc8d3e6147fad2af40.s3tc.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eq6n2"]
-load_path = "res://.godot/imported/weed-test.png-092d329d812d10d20f6e18d434ead4c7.s3tc.ctex"
-
 [resource]
 render_priority = 0
 shader = ExtResource("1_gh3vk")
-shader_parameter/noise = SubResource("CompressedTexture2D_gh3vk")
+shader_parameter/noise = ExtResource("2_f8umy")
 shader_parameter/noise_scale = 0.003
 shader_parameter/rand_seed = 0.0
 shader_parameter/gradient = SubResource("GradientTexture1D_cnt1e")
@@ -29,7 +25,7 @@ shader_parameter/bands = 0.0
 shader_parameter/power = 1.0
 shader_parameter/noise_contrast = 0.1710000081225
 shader_parameter/albedo = Color(0.31, 0.31, 0.31, 1)
-shader_parameter/texture_albedo = SubResource("CompressedTexture2D_eq6n2")
+shader_parameter/texture_albedo = ExtResource("3_64u30")
 shader_parameter/albedo_texture_size = Vector2i(822, 822)
 shader_parameter/point_size = 0.10000000149012
 shader_parameter/roughness = 1.0
