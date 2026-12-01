@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://8phnf5pjmac0" path="res://Game scenes/Character scenes/projectile_rc.gd" id="1_21kgf"]
 [ext_resource type="PackedScene" uid="uid://mymu6kvb6f6k" path="res://Assets/Art/Tank/projectile.tscn" id="2_20g6y"]
 [ext_resource type="PackedScene" uid="uid://h544dcdf148c" path="res://Assets/Art/Tank/fx_explosion_small.tscn" id="2_rh17j"]
-[ext_resource type="AudioStream" uid="uid://bj0pn8q7yqwb6" path="res://Game scenes/Character scenes/Crackling Flames (Loop) by NickTayloe Id-813328 S00.ogg" id="4_5uk26"]
 [ext_resource type="AudioStream" uid="uid://cfajwvefjqrew" path="res://Game scenes/Character scenes/Bullets, Impact, Hit, Metal 01 SND50289 1.ogg" id="5_1tojx"]
 [ext_resource type="AudioStream" uid="uid://bpl4ok87ywbd0" path="res://Game scenes/Character scenes/Rocks, Crash & Debris, Magic Earth Impact, Large Projectile, Fast 01 SND168973 1.ogg" id="5_3lwmx"]
 [ext_resource type="AudioStream" uid="uid://bpeom1h7wudrx" path="res://Game scenes/Character scenes/Bullets, Impact, Hit, Metal 01 SND50289 2.ogg" id="6_f22ph"]
@@ -30,12 +29,6 @@ scale_max = 0.5
 scale_curve = SubResource("CurveTexture_20g6y")
 
 [sub_resource type="SphereMesh" id="SphereMesh_nr5eq"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_gywke"]
-random_pitch = 1.0594631
-random_volume_offset_db = 4.0
-streams_count = 1
-stream_0/stream = ExtResource("4_5uk26")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1xrgu"]
 random_pitch = 1.3348398
@@ -77,12 +70,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 amount = 75
 process_material = SubResource("ParticleProcessMaterial_vqmwc")
 draw_pass_1 = SubResource("SphereMesh_nr5eq")
-
-[node name="AudioStreamPlayer3D_Loop" type="AudioStreamPlayer3D" parent="." unique_id=460323635]
-stream = SubResource("AudioStreamRandomizer_gywke")
-autoplay = true
-max_distance = 50.0
-doppler_tracking = 2
 
 [node name="AudioStreamPlayer3D_ExplosionWall" type="AudioStreamPlayer3D" parent="." unique_id=2061058985]
 stream = SubResource("AudioStreamRandomizer_1xrgu")
