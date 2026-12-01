@@ -10,18 +10,18 @@
 [ext_resource type="Script" uid="uid://ba6g8vg1fh11v" path="res://Game scenes/message_to_player_rich_text_label.gd" id="7_6wwmr"]
 [ext_resource type="FontFile" uid="uid://c8xcg5vvivebs" path="res://Assets/Art/UI/Matcha Style.otf" id="7_j8d1f"]
 [ext_resource type="Shader" uid="uid://o7n5swf0ydbk" path="res://Assets/Art/UI/shader_cooldown.gdshader" id="7_pt6ck"]
-[ext_resource type="Texture2D" uid="uid://r3k71gxdl4wt" path="res://Assets/Art/UI/Shift_Cooldown_Sprite.png" id="9_rbw53"]
+[ext_resource type="Texture2D" uid="uid://byobkcivnk66o" path="res://Assets/Art/UI/Shift_Cooldown_Sprite.png" id="9_rbw53"]
 [ext_resource type="PackedScene" uid="uid://b5drmpm4bb5wx" path="res://Assets/Art/UI/enemy_icon.tscn" id="10_dk1c1"]
-[ext_resource type="Texture2D" uid="uid://bka1a7i0o3xbc" path="res://Assets/Art/UI/Icon_Ennemy_Alive.png" id="10_gwlv8"]
-[ext_resource type="Texture2D" uid="uid://duehf2oltgfsj" path="res://Assets/Art/UI/Icon_Ennemy_Dead.png" id="11_dk1c1"]
-[ext_resource type="Texture2D" uid="uid://b3sf7qpsamu4j" path="res://Assets/Art/UI/keyboard_space.png" id="11_gwlv8"]
+[ext_resource type="Texture2D" uid="uid://cyyp3p8b7b0t0" path="res://Assets/Art/UI/Icon_Ennemy_Alive.png" id="10_gwlv8"]
+[ext_resource type="Texture2D" uid="uid://coiuem8s4i584" path="res://Assets/Art/UI/Icon_Ennemy_Dead.png" id="11_dk1c1"]
+[ext_resource type="Texture2D" uid="uid://c5aytbed16oe8" path="res://Assets/Art/UI/keyboard_space.png" id="11_gwlv8"]
 [ext_resource type="Shader" uid="uid://dn5umjnjr74ea" path="res://Assets/Art/UI/cursor.gdshader" id="14_0b3sp"]
-[ext_resource type="Texture2D" uid="uid://cxlbo3r1rn64j" path="res://Assets/Art/UI/cursor_base.png" id="15_5s6tv"]
-[ext_resource type="Texture2D" uid="uid://6rit2j8vc053" path="res://Assets/Art/UI/cursor_full.png" id="16_6wwmr"]
-[ext_resource type="Texture2D" uid="uid://cmbxkcshhslg" path="res://Assets/Art/UI/cursor_mask.png" id="17_j8d1f"]
-[ext_resource type="Texture2D" uid="uid://u401oaub7vq5" path="res://Assets/Art/UI/cursor_stroke.png" id="18_pl16f"]
-[ext_resource type="AudioStream" uid="uid://cql0th1x1g71m" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="21_xvui8"]
-[ext_resource type="AudioStream" uid="uid://fxjub1mmhk7w" path="res://Game scenes/Terrain scenes/Ambience, Insect, Countryside, Intense Crickets, Close To House, Night 01 SND153191 S00.ogg" id="22_o1bj6"]
+[ext_resource type="Texture2D" uid="uid://bkr1ony5qp53" path="res://Assets/Art/UI/cursor_base.png" id="15_5s6tv"]
+[ext_resource type="Texture2D" uid="uid://crikbki1060kl" path="res://Assets/Art/UI/cursor_full.png" id="16_6wwmr"]
+[ext_resource type="Texture2D" uid="uid://js7sxjt4a5kv" path="res://Assets/Art/UI/cursor_mask.png" id="17_j8d1f"]
+[ext_resource type="Texture2D" uid="uid://bi8wg41qtybru" path="res://Assets/Art/UI/cursor_stroke.png" id="18_pl16f"]
+[ext_resource type="AudioStream" uid="uid://ckdnttrvurmjt" path="res://Game scenes/Terrain scenes/Ambience, Birdsong, Diferent Singing Birds, On A Prairie SND79854.ogg" id="21_xvui8"]
+[ext_resource type="AudioStream" uid="uid://cnn1b8d31gyl8" path="res://Game scenes/Terrain scenes/Ambience, Insect, Countryside, Intense Crickets, Close To House, Night 01 SND153191 S00.ogg" id="22_o1bj6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1ua0y"]
 sky_top_color = Color(0.24303111, 0.5143662, 0.861148, 1)
@@ -92,6 +92,7 @@ shader_parameter/smoothness = 0.0430000020425
 script = ExtResource("1_ljjr8")
 day_environment = SubResource("Environment_t4wav")
 night_environment = ExtResource("2_m0lal")
+ambient_volume_night_db = -10.0
 
 [node name="Day_Light" type="DirectionalLight3D" parent="." unique_id=1646275945]
 transform = Transform3D(1, 0, 0, 0, 0.34202015, 0.9396926, 0, -0.9396926, 0.34202015, 0, 30, 0)

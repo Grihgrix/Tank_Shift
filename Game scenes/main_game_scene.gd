@@ -26,6 +26,7 @@ extends Node
 @onready var audio_night = $AudioStreamPlayer_Night
 
 @export var ambient_volume_db:float = -20.
+@export var ambient_volume_night_db:float = -20.
 
 # Game over
 @onready var message_to_player_rich_text_label = $Player/Camera3D2/Message_to_player_RichTextLabel
@@ -88,7 +89,7 @@ func _update_lighting():
 	if new_day_amount != day_amount:
 		day_amount = new_day_amount
 		audio_day.volume_db = lerp(-80., ambient_volume_db, day_amount)
-		audio_night.volume_db = lerp(-80., ambient_volume_db, -day_amount)
+		audio_night.volume_db = lerp(-80., ambient_volume_night_db, -day_amount)
 		if day_amount > 0:
 			world_environment.environment = day_environment
 			day_light.visible = true
